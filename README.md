@@ -1,2 +1,112 @@
-# kdai-kit
-My AI workflow kit: one install for Claude Code and the tools, rules and skills I use, plus pwf for projects. Windows, Mac and Linux.
+# KDAI kit
+
+**Everything you need to work with AI agents, set up the way I use it, on Windows, Mac or Linux. One install, then `kit update` keeps it current.**
+
+It installs the tools (Claude Code, VS Code, Git, Python and more, all free), adds the rules I work by (short answers, plan before building, commit only when asked, no secrets in code) and a few skills, and checks for updates by itself once a day. It also comes with **pwf**, the project manager your agent keeps up to date (see below).
+
+You sign in with your own Claude account. No API key needed.
+
+## Install
+
+Open a terminal, paste one line, press Enter.
+
+**Windows** (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/windseeker5/kdai-kit/main/install.ps1 | iex
+```
+
+**Mac** (Terminal) and **Linux**:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/windseeker5/kdai-kit/main/install.sh | bash
+```
+
+It needs Git. On Windows the installer gets it for you; on a Mac run `xcode-select --install` first.
+
+Then it shows a checklist of tools, already ticked: press Enter. On a Mac or Linux it installs Homebrew first, which asks for your computer password once. On Windows, some installers ask "allow changes?": say yes.
+
+When it finishes, open a **new** terminal, type `claude`, and sign in with your Claude account.
+
+## Every day
+
+You do nothing. Each time Claude Code starts, the kit checks once a day for a newer version of itself and applies it quietly. If you are offline it skips and tries tomorrow.
+
+To update everything by hand (kit, tools, skills):
+
+```
+kit update
+```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `kit setup` | Install the tools and skills you tick, apply the kit. Run it again any time: it only adds what's missing; `--yes` takes the defaults |
+| `kit update` | Latest kit, rules and skills, plus tool updates |
+| `kit doctor` | Checks that everything works and says what to fix |
+| `kit skills` | List skills. `kit skills add <name>` or `kit skills add owner/repo` adds one |
+| `kit provider` | How Claude Code signs in: `claude` (your subscription, default) or `openrouter` (pay per use with an OpenRouter key) |
+| `kit sync` | Re-apply rules and skills from the kit folder |
+
+## What you get
+
+**Tools** (all free; ticked ones are installed by default). Windows uses winget, Mac uses Homebrew, Linux uses Homebrew plus Flatpak for the apps.
+
+| Group | Tool | What for |
+|---|---|---|
+| Core | Git, Bun, Node.js | version control; run the kit, omp, OpenCode and Playwright |
+| Agents | Claude Code | the main agent, signs in with your Claude account |
+| Agents | omp, OpenCode | two other agents (their own login: OpenRouter or an API key) |
+| Agents | Playwright CLI | lets the agents drive a browser |
+| Projects | pwf | the project's memory: roadmap, to-dos, decisions, and a project page (see below) |
+| Terminal | Nerd Font, herdr, lazygit | icons font, several agents side by side, git made friendly |
+| Voice | Handy | hold a key, speak, the text appears (offline) |
+| Editor | VS Code, MarkText | code editor; Markdown that reads like a document |
+| Code | Python | runs the scripts the agents write |
+| Not ticked | lazydocker, Go, Google Cloud CLI | for Docker, Go and Google Cloud users |
+
+- **Rules** in `~/.claude/CLAUDE.md`, between `kdai-kit` markers. Write your own rules above or below the block: the kit never touches anything outside it. The rules are the files in [`rules/`](rules).
+- **Skills** that come with the kit (in [`skills/`](skills)): `ship` (commit, push, open a pull request), and `pwf` when pwf is installed.
+- **Optional skills** (in [`catalog.json`](catalog.json)): `impeccable` (design quality for web and app screens). Playwright CLI adds its own skill.
+- omp and OpenCode, when installed, get the same rules and skills as Claude Code.
+
+Your own files are safe: a skill with the same name as one of ours is kept as `<name>.backup-<time>`, and the first time the kit edits `~/.claude/settings.json` it saves a copy next to it as `settings.json.before-kdai`.
+
+## pwf: manage a project with your agent
+
+pwf keeps one project's roadmap, to-dos, decisions and notes inside the project folder, and turns them into a page you open in the browser. You don't learn its commands: you talk to your agent ("here are the meeting notes", "add a to-do", "where are we?") and the `pwf` skill tells it what to run.
+
+```
+cd my-project
+pwf init        # once, in any project folder
+pwf             # the project screen in the terminal (o opens the page)
+```
+
+How it works, with pictures: [pwf/GUIDE.md](pwf/GUIDE.md). Its code lives in [`pwf/`](pwf); every change there is built for Windows, Mac and Linux by [the pwf workflow](.github/workflows/pwf.yml) and published on the [`pwf` release](https://github.com/windseeker5/kdai-kit/releases/tag/pwf), where `kit setup` and `kit update` get it.
+
+## OpenRouter instead of a subscription
+
+```
+kit provider openrouter     # asks for your key, then /logout once inside Claude Code
+kit provider claude         # back to your Claude account
+```
+
+The key is saved in your own `~/.claude/settings.json`, never in this repo.
+
+## Where things go
+
+| What | Where |
+|---|---|
+| The kit | `~/.kdai-kit` |
+| Your choices and the last update check | `~/.kdai/state.json` |
+| The `kit` and `pwf` commands | `~/.kdai/bin` (added to your PATH) |
+| Rules | `~/.claude/CLAUDE.md` |
+| Skills | `~/.claude/skills/` (and `~/.agents/skills/` for omp and OpenCode) |
+| The daily hook | `SessionStart` in `~/.claude/settings.json` |
+
+## Troubleshooting
+
+- `kit` not found: open a new terminal. Still not found: run the installer again.
+- `kit update` says it could not update: you changed files inside `~/.kdai-kit`. Undo them (`git -C ~/.kdai-kit status`) and try again.
+- Anything else: `kit doctor`.

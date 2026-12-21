@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #111827; }
+      .sub { font-size: 14px; fill: #4b5563; }
+      .ct { font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .num { font-size: 13px; font-weight: 700; }
+      .lbl { font-size: 11px; font-weight: 700; fill: #6b7280; letter-spacing: 1px; }
+      .q { font-size: 14px; font-style: italic; fill: #111827; }
+      .b { font-size: 14px; fill: #1f2937; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" rx="16" fill="#ffffff"/>
+  <text x="30" y="44" class="title">Everyday use: what you say, what happens</text>
+  <text x="30" y="70" class="sub">Say it to the assistant, opened in the project folder. It runs the pwf commands for you.</text>
+
+  <!-- card 1 -->
+  <g>
+    <rect x="30" y="90" width="300" height="210" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <path d="M30,102 a12,12 0 0 1 12,-12 h276 a12,12 0 0 1 12,12 v34 h-300 z" fill="#2563eb"/>
+    <circle cx="56" cy="113" r="13" fill="#ffffff"/><text x="56" y="118" class="num" fill="#2563eb" text-anchor="middle">1</text>
+    <text x="78" y="119" class="ct">Starting the day</text>
+    <text x="50" y="162" class="lbl">YOU SAY</text>
+    <rect x="46" y="170" width="268" height="52" rx="10" fill="#dbeafe"/>
+    <text x="58" y="201" class="q">“Where are we?”</text>
+    <text x="50" y="246" class="lbl">WHAT HAPPENS</text>
+    <text x="50" y="266" class="b">The assistant reads the memory and</text>
+    <text x="50" y="284" class="b">answers in a few lines.</text>
+  </g>
+
+  <!-- card 2 -->
+  <g>
+    <rect x="350" y="90" width="300" height="210" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <path d="M350,102 a12,12 0 0 1 12,-12 h276 a12,12 0 0 1 12,12 v34 h-300 z" fill="#7c3aed"/>
+    <circle cx="376" cy="113" r="13" fill="#ffffff"/><text x="376" y="118" class="num" fill="#7c3aed" text-anchor="middle">2</text>
+    <text x="398" y="119" class="ct">A new ask comes in</text>
+    <text x="370" y="162" class="lbl">YOU SAY</text>
+    <rect x="366" y="170" width="268" height="52" rx="10" fill="#ede9fe"/>
+    <text x="378" y="191" class="q">“Add a to-do: send the table</text>
+    <text x="378" y="210" class="q">names, due Friday.”</text>
+    <text x="370" y="246" class="lbl">WHAT HAPPENS</text>
+    <text x="370" y="266" class="b">A to-do on the right workstream,</text>
+    <text x="370" y="284" class="b">on the page and in the memory.</text>
+  </g>
+
+  <!-- card 3 -->
+  <g>
+    <rect x="670" y="90" width="300" height="210" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <path d="M670,102 a12,12 0 0 1 12,-12 h276 a12,12 0 0 1 12,12 v34 h-300 z" fill="#059669"/>
+    <circle cx="696" cy="113" r="13" fill="#ffffff"/><text x="696" y="118" class="num" fill="#059669" text-anchor="middle">3</text>
+    <text x="718" y="119" class="ct">An ask is done</text>
+    <text x="690" y="162" class="lbl">YOU SAY</text>
+    <rect x="686" y="170" width="268" height="52" rx="10" fill="#d1fae5"/>
+    <text x="698" y="191" class="q">“The table names are sent.</text>
+    <text x="698" y="210" class="q">Mark it done.”</text>
+    <text x="690" y="246" class="lbl">WHAT HAPPENS</text>
+    <text x="690" y="266" class="b">Ticked with today’s date, and listed</text>
+    <text x="690" y="284" class="b">under “done in the last 14 days”.</text>
+  </g>
+
+  <!-- card 4 -->
+  <g>
+    <rect x="30" y="320" width="300" height="210" rx="12" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
+    <path d="M30,332 a12,12 0 0 1 12,-12 h276 a12,12 0 0 1 12,12 v34 h-300 z" fill="#0e7490"/>
+    <circle cx="56" cy="343" r="13" fill="#ffffff"/><text x="56" y="348" class="num" fill="#0e7490" text-anchor="middle">4</text>
+    <text x="78" y="349" class="ct">Waiting on someone</text>
+    <text x="50" y="392" class="lbl">YOU SAY</text>
+    <rect x="46" y="400" width="268" height="52" rx="10" fill="#cffafe"/>
+    <text x="58" y="421" class="q">“Add a to-do for the channels</text>
+    <text x="58" y="440" class="q">team: confirm the window.”</text>
+    <text x="50" y="476" class="lbl">WHAT HAPPENS</text>
+    <text x="50" y="496" class="b">Listed under “waiting on others”,</text>
+    <text x="50" y="514" class="b">so nothing gets forgotten.</text>
+  </g>
+
+  <!-- card 5 -->
+  <g>
+    <rect x="350" y="320" width="300" height="210" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <path d="M350,332 a12,12 0 0 1 12,-12 h276 a12,12 0 0 1 12,12 v34 h-300 z" fill="#b45309"/>
+    <circle cx="376" cy="343" r="13" fill="#ffffff"/><text x="376" y="348" class="num" fill="#b45309" text-anchor="middle">5</text>
+    <text x="398" y="349" class="ct">A new file, table or dashboard</text>
+    <text x="370" y="392" class="lbl">YOU SAY</text>
+    <rect x="366" y="400" width="268" height="52" rx="10" fill="#fef3c7"/>
+    <text x="378" y="421" class="q">“Attach sql\rate.sql</text>
+    <text x="378" y="440" class="q">to workstream A.”</text>
+    <text x="370" y="476" class="lbl">WHAT HAPPENS</text>
+    <text x="370" y="496" class="b">Linked on the page, and the</text>
+    <text x="370" y="514" class="b">assistant finds it next time.</text>
+  </g>
+
+  <!-- card 6 -->
+  <g>
+    <rect x="670" y="320" width="300" height="210" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+    <path d="M670,332 a12,12 0 0 1 12,-12 h276 a12,12 0 0 1 12,12 v34 h-300 z" fill="#ea580c"/>
+    <circle cx="696" cy="343" r="13" fill="#ffffff"/><text x="696" y="348" class="num" fill="#ea580c" text-anchor="middle">6</text>
+    <text x="718" y="349" class="ct">Share with the team</text>
+    <text x="690" y="392" class="lbl">YOU SAY</text>
+    <rect x="686" y="400" width="268" height="52" rx="10" fill="#ffedd5"/>
+    <text x="698" y="431" class="q">“Publish.”</text>
+    <text x="690" y="476" class="lbl">WHAT HAPPENS</text>
+    <text x="690" y="496" class="b">A pull request opens. Merge it in</text>
+    <text x="690" y="514" class="b">the browser and the page updates.</text>
+  </g>
+</svg>

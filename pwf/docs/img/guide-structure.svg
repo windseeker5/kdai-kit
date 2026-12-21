@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 748" width="1000" height="748" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #111827; }
+      .sub { font-size: 14px; fill: #4b5563; }
+      .n { font-family: Consolas, Menlo, monospace; font-size: 15px; font-weight: 700; fill: #111827; }
+      .d { font-size: 14px; fill: #1f2937; }
+      .db { font-size: 14px; font-weight: 700; fill: #065f46; }
+      .tag { font-size: 12px; font-weight: 600; }
+      .tree { stroke: #9ca3af; stroke-width: 2; fill: none; }
+    </style>
+    <g id="folder"><path d="M0,3 a2,2 0 0 1 2,-2 h5 l2,2 h9 a2,2 0 0 1 2,2 v10 a2,2 0 0 1 -2,2 h-16 a2,2 0 0 1 -2,-2 z" fill="#f59e0b"/></g>
+    <g id="file"><path d="M2,0 h9 l5,5 v13 a1,1 0 0 1 -1,1 h-13 a1,1 0 0 1 -1,-1 v-17 a1,1 0 0 1 1,-1 z" fill="#94a3b8"/><path d="M11,0 v5 h5" fill="#cbd5e1"/></g>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="748" rx="16" fill="#ffffff"/>
+  <text x="30" y="44" class="title">The project folder: where everything goes</text>
+  <text x="30" y="70" class="sub">The same structure in every project, so you and the assistant always know where to look.</text>
+
+  <!-- highlight for the meetings and chats rows -->
+  <rect x="20" y="374" width="960" height="56" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <rect x="20" y="434" width="960" height="56" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+
+  <!-- tree lines -->
+  <path class="tree" d="M55,126 V693"/>
+  <path class="tree" d="M55,171 H80 M55,229 H80 M55,287 H80 M55,635 H80 M55,693 H80"/>
+  <path class="tree" d="M105,308 V577"/>
+  <path class="tree" d="M105,345 H130 M105,403 H130 M105,461 H130 M105,519 H130 M105,577 H130"/>
+
+  <!-- root -->
+  <rect x="30" y="84" width="240" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <use href="#folder" x="44" y="96"/>
+  <text x="74" y="111" class="n">My project\</text>
+  <text x="300" y="111" class="d">One folder per project, in your DEV folder.</text>
+
+  <!-- AGENTS.md -->
+  <rect x="80" y="150" width="240" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <use href="#file" x="94" y="161"/>
+  <text x="122" y="176" class="n">AGENTS.md</text>
+  <text x="350" y="176" class="d">The assistant reads this first. Its pwf block is the memory.</text>
+  <rect x="820" y="160" width="155" height="24" rx="12" fill="#f1f5f9"/>
+  <text x="897" y="176" class="tag" fill="#475569" text-anchor="middle">pwf writes its block</text>
+
+  <!-- index.html -->
+  <rect x="80" y="208" width="240" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <use href="#file" x="94" y="219"/>
+  <text x="122" y="234" class="n">index.html</text>
+  <text x="350" y="234" class="d">The team page. Open it in a browser.</text>
+  <rect x="820" y="218" width="155" height="24" rx="12" fill="#fee2e2"/>
+  <text x="897" y="234" class="tag" fill="#b91c1c" text-anchor="middle">never edit by hand</text>
+
+  <!-- pwf\ -->
+  <rect x="80" y="266" width="240" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <use href="#folder" x="94" y="278"/>
+  <text x="124" y="292" class="n">pwf\</text>
+  <text x="350" y="292" class="d">pwf’s own folder.</text>
+
+  <!-- pwf.json -->
+  <rect x="130" y="324" width="190" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <use href="#file" x="144" y="335"/>
+  <text x="172" y="350" class="n">pwf.json</text>
+  <text x="350" y="350" class="d">The memory: workstreams, to-dos, notes, references.</text>
+  <rect x="820" y="334" width="155" height="24" rx="12" fill="#fee2e2"/>
+  <text x="897" y="350" class="tag" fill="#b91c1c" text-anchor="middle">never edit by hand</text>
+
+  <!-- meetings\ -->
+  <rect x="130" y="382" width="190" height="42" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <use href="#folder" x="144" y="394"/>
+  <text x="174" y="408" class="n">meetings\</text>
+  <text x="350" y="399" class="db">Meeting notes and transcripts go here.</text>
+  <text x="350" y="418" class="d">They stay on your machine, never on GitHub.</text>
+  <rect x="820" y="392" width="155" height="24" rx="12" fill="#059669"/>
+  <text x="897" y="408" class="tag" fill="#ffffff" text-anchor="middle">you put files here</text>
+
+  <!-- chats\ -->
+  <rect x="130" y="440" width="190" height="42" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <use href="#folder" x="144" y="452"/>
+  <text x="174" y="466" class="n">chats\</text>
+  <text x="350" y="457" class="db">Chat and email threads about the project go here.</text>
+  <text x="350" y="476" class="d">Like meeting notes, they stay on your machine.</text>
+  <rect x="820" y="450" width="155" height="24" rx="12" fill="#059669"/>
+  <text x="897" y="466" class="tag" fill="#ffffff" text-anchor="middle">you put files here</text>
+
+  <!-- pages\ -->
+  <rect x="130" y="498" width="190" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <use href="#folder" x="144" y="510"/>
+  <text x="174" y="524" class="n">pages\</text>
+  <text x="350" y="524" class="d">A.md, B.md… per workstream, plus overview.md and reference.md.</text>
+  <rect x="820" y="508" width="155" height="24" rx="12" fill="#dbeafe"/>
+  <text x="897" y="524" class="tag" fill="#1d4ed8" text-anchor="middle">you or the assistant</text>
+
+  <!-- blocks\ -->
+  <rect x="130" y="556" width="190" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <use href="#folder" x="144" y="568"/>
+  <text x="174" y="582" class="n">blocks\</text>
+  <text x="350" y="582" class="d">Tables and charts that scripts generate for the pages.</text>
+  <rect x="820" y="566" width="155" height="24" rx="12" fill="#f1f5f9"/>
+  <text x="897" y="582" class="tag" fill="#475569" text-anchor="middle">scripts write these</text>
+
+  <!-- your folders -->
+  <rect x="80" y="614" width="240" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <use href="#folder" x="94" y="626"/>
+  <text x="124" y="640" class="n">sql\ scripts\ doc\</text>
+  <text x="350" y="640" class="d">Your work files. Attach each one with pwf ref add.</text>
+  <rect x="820" y="624" width="155" height="24" rx="12" fill="#059669"/>
+  <text x="897" y="640" class="tag" fill="#ffffff" text-anchor="middle">you put files here</text>
+
+  <!-- .env -->
+  <rect x="80" y="672" width="240" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <use href="#file" x="94" y="683"/>
+  <text x="122" y="698" class="n">.env</text>
+  <text x="350" y="698" class="d">Passwords and keys. Never put them anywhere else.</text>
+  <rect x="820" y="682" width="155" height="24" rx="12" fill="#fee2e2"/>
+  <text x="897" y="698" class="tag" fill="#b91c1c" text-anchor="middle">secret, never shared</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "kdai-kit",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "kit": "src/cli.ts"
+  },
+  "scripts": {
+    "kit": "bun src/cli.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.8.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^7.0.2"
+  }
+}

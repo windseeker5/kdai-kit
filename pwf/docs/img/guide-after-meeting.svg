@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 820" width="1000" height="820" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #111827; }
+      .sub { font-size: 14px; fill: #4b5563; }
+      .h { font-size: 16px; font-weight: 700; }
+      .b { font-size: 14px; fill: #1f2937; }
+      .i { font-size: 14px; font-style: italic; fill: #1f2937; }
+      .m { font-family: Consolas, Menlo, monospace; font-size: 13px; fill: #111827; }
+      .s { font-size: 12px; fill: #4b5563; }
+      .num { font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .line { stroke: #6b7280; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="820" rx="16" fill="#ffffff"/>
+
+  <text x="30" y="44" class="title">After a meeting: what to do</text>
+  <text x="30" y="70" class="sub">Every point from the meeting ends up in the project memory. You talk; the assistant and pwf do the rest.</text>
+
+  <!-- legend -->
+  <rect x="560" y="30" width="14" height="14" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="580" y="42" class="s">You</text>
+  <rect x="620" y="30" width="14" height="14" rx="3" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="640" y="42" class="s">The assistant</text>
+  <rect x="740" y="30" width="14" height="14" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="760" y="42" class="s">pwf, automatic</text>
+  <rect x="862" y="30" width="14" height="14" rx="3" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="882" y="42" class="s">The team</text>
+
+  <!-- row 1: you -->
+  <rect x="30" y="90" width="280" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="58" cy="120" r="14" fill="#2563eb"/><text x="58" y="125" class="num" text-anchor="middle">1</text>
+  <text x="82" y="126" class="h" fill="#1e3a8a">The meeting ends</text>
+  <text x="50" y="162" class="b">You have notes, a transcript,</text>
+  <text x="50" y="182" class="b">or both.</text>
+
+  <rect x="360" y="90" width="280" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="388" cy="120" r="14" fill="#2563eb"/><text x="388" y="125" class="num" text-anchor="middle">2</text>
+  <text x="412" y="126" class="h" fill="#1e3a8a">Save the notes</text>
+  <text x="380" y="162" class="b">Put the file in <tspan class="m">pwf\meetings\</tspan></text>
+  <text x="380" y="184" class="b">named <tspan class="m">2026-10-27 topic.md</tspan></text>
+
+  <rect x="690" y="90" width="280" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="718" cy="120" r="14" fill="#2563eb"/><text x="718" y="125" class="num" text-anchor="middle">3</text>
+  <text x="742" y="126" class="h" fill="#1e3a8a">Tell the assistant</text>
+  <text x="710" y="158" class="b">Open it in the project folder and say:</text>
+  <text x="710" y="186" class="i">“Update the project from the notes.”</text>
+
+  <line x1="312" y1="150" x2="356" y2="150" class="line" marker-end="url(#ar)"/>
+  <line x1="642" y1="150" x2="686" y2="150" class="line" marker-end="url(#ar)"/>
+  <line x1="830" y1="212" x2="830" y2="256" class="line" marker-end="url(#ar)"/>
+
+  <!-- row 2: assistant sorts -->
+  <rect x="30" y="260" width="940" height="70" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <circle cx="58" cy="286" r="14" fill="#7c3aed"/><text x="58" y="291" class="num" text-anchor="middle">4</text>
+  <text x="82" y="292" class="h" fill="#4c1d95">The assistant reads the notes and sorts every point</text>
+  <text x="82" y="316" class="b">The notes stay on your machine, so anything that matters must become a to-do, a note or a reference.</text>
+
+  <line x1="118" y1="332" x2="118" y2="376" class="line" marker-end="url(#ar)"/>
+  <line x1="309" y1="332" x2="309" y2="376" class="line" marker-end="url(#ar)"/>
+  <line x1="500" y1="332" x2="500" y2="376" class="line" marker-end="url(#ar)"/>
+  <line x1="691" y1="332" x2="691" y2="376" class="line" marker-end="url(#ar)"/>
+  <line x1="882" y1="332" x2="882" y2="376" class="line" marker-end="url(#ar)"/>
+
+  <!-- row 3: five outcomes -->
+  <g>
+    <rect x="30" y="380" width="176" height="40" rx="10" fill="#ede9fe"/><rect x="30" y="400" width="176" height="20" fill="#ede9fe"/>
+    <rect x="30" y="380" width="176" height="150" rx="10" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="118" y="406" class="h" fill="#4c1d95" text-anchor="middle" font-size="15">A new ask for me</text>
+    <text x="118" y="446" class="s" text-anchor="middle">becomes</text>
+    <text x="118" y="472" class="h" fill="#111827" text-anchor="middle">a to-do</text>
+    <text x="118" y="494" class="s" text-anchor="middle">with a due date</text>
+    <text x="118" y="518" class="m" text-anchor="middle" font-size="12">pwf add todo</text>
+  </g>
+  <g>
+    <rect x="221" y="380" width="176" height="40" rx="10" fill="#ede9fe"/><rect x="221" y="400" width="176" height="20" fill="#ede9fe"/>
+    <rect x="221" y="380" width="176" height="150" rx="10" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="309" y="406" class="h" fill="#4c1d95" text-anchor="middle" font-size="15">An ask for others</text>
+    <text x="309" y="446" class="s" text-anchor="middle">becomes</text>
+    <text x="309" y="472" class="h" fill="#111827" text-anchor="middle">a to-do for them</text>
+    <text x="309" y="494" class="s" text-anchor="middle">under “waiting on others”</text>
+    <text x="309" y="518" class="m" text-anchor="middle" font-size="12">--who "channels team"</text>
+  </g>
+  <g>
+    <rect x="412" y="380" width="176" height="40" rx="10" fill="#ede9fe"/><rect x="412" y="400" width="176" height="20" fill="#ede9fe"/>
+    <rect x="412" y="380" width="176" height="150" rx="10" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="500" y="406" class="h" fill="#4c1d95" text-anchor="middle" font-size="15">An ask is done</text>
+    <text x="500" y="446" class="s" text-anchor="middle">becomes</text>
+    <text x="500" y="472" class="h" fill="#111827" text-anchor="middle">ticked done</text>
+    <text x="500" y="494" class="s" text-anchor="middle">with today’s date</text>
+    <text x="500" y="518" class="m" text-anchor="middle" font-size="12">pwf done &lt;id&gt;</text>
+  </g>
+  <g>
+    <rect x="603" y="380" width="176" height="40" rx="10" fill="#ede9fe"/><rect x="603" y="400" width="176" height="20" fill="#ede9fe"/>
+    <rect x="603" y="380" width="176" height="150" rx="10" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="691" y="406" class="h" fill="#4c1d95" text-anchor="middle" font-size="15">A decision</text>
+    <text x="691" y="446" class="s" text-anchor="middle">becomes</text>
+    <text x="691" y="472" class="h" fill="#111827" text-anchor="middle">a note</text>
+    <text x="691" y="494" class="s" text-anchor="middle">dated, so the “why” stays</text>
+    <text x="691" y="518" class="m" text-anchor="middle" font-size="12">pwf add note</text>
+  </g>
+  <g>
+    <rect x="794" y="380" width="176" height="40" rx="10" fill="#ede9fe"/><rect x="794" y="400" width="176" height="20" fill="#ede9fe"/>
+    <rect x="794" y="380" width="176" height="150" rx="10" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="882" y="406" class="h" fill="#4c1d95" text-anchor="middle" font-size="15">A file or table</text>
+    <text x="882" y="446" class="s" text-anchor="middle">becomes</text>
+    <text x="882" y="472" class="h" fill="#111827" text-anchor="middle">a reference</text>
+    <text x="882" y="494" class="s" text-anchor="middle">so anyone can find it</text>
+    <text x="882" y="518" class="m" text-anchor="middle" font-size="12">pwf ref add</text>
+  </g>
+
+  <line x1="118" y1="532" x2="118" y2="576" class="line" marker-end="url(#ar)"/>
+  <line x1="309" y1="532" x2="309" y2="576" class="line" marker-end="url(#ar)"/>
+  <line x1="500" y1="532" x2="500" y2="576" class="line" marker-end="url(#ar)"/>
+  <line x1="691" y1="532" x2="691" y2="576" class="line" marker-end="url(#ar)"/>
+  <line x1="882" y1="532" x2="882" y2="576" class="line" marker-end="url(#ar)"/>
+
+  <!-- row 4: pwf -->
+  <rect x="30" y="580" width="940" height="70" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <circle cx="58" cy="606" r="14" fill="#059669"/><text x="58" y="611" class="num" text-anchor="middle">5</text>
+  <text x="82" y="612" class="h" fill="#064e3b">pwf updates everything, automatically</text>
+  <text x="82" y="636" class="b">The memory (pwf.json)   ·   the team page (index.html)   ·   the assistant’s briefing (AGENTS.md)</text>
+
+  <line x1="170" y1="652" x2="170" y2="696" class="line" marker-end="url(#ar)"/>
+
+  <!-- row 5 -->
+  <rect x="30" y="700" width="280" height="90" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="58" cy="728" r="14" fill="#2563eb"/><text x="58" y="733" class="num" text-anchor="middle">6</text>
+  <text x="82" y="734" class="h" fill="#1e3a8a">Check</text>
+  <text x="50" y="768" class="b">Ask: <tspan class="i">“What changed?”</tspan></text>
+
+  <rect x="360" y="700" width="280" height="90" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="388" cy="728" r="14" fill="#2563eb"/><text x="388" y="733" class="num" text-anchor="middle">7</text>
+  <text x="412" y="734" class="h" fill="#1e3a8a">Share</text>
+  <text x="380" y="762" class="b">Say <tspan class="i">“publish”</tspan>, then merge the</text>
+  <text x="380" y="781" class="b">pull request in the browser.</text>
+
+  <rect x="690" y="700" width="280" height="90" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <circle cx="718" cy="728" r="14" fill="#ea580c"/><text x="718" y="733" class="num" text-anchor="middle">8</text>
+  <text x="742" y="734" class="h" fill="#7c2d12">The team sees it</text>
+  <text x="710" y="762" class="b">The updated page.</text>
+  <text x="710" y="781" class="b">Nothing to install.</text>
+
+  <line x1="312" y1="745" x2="356" y2="745" class="line" marker-end="url(#ar)"/>
+  <line x1="642" y1="745" x2="686" y2="745" class="line" marker-end="url(#ar)"/>
+</svg>

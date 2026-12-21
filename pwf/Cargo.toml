@@ -1,0 +1,14 @@
+[package]
+name = "pwf"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.104"
+chrono = "0.4.45"
+clap = { version = "4.6.7", features = ["derive"] }
+indexmap = { version = "2.14.2", features = ["serde"] }
+pulldown-cmark = { version = "0.13.5", default-features = false, features = ["html"] }
+ratatui = "0.30.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
