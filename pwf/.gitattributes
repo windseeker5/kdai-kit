@@ -1,0 +1,3 @@
+# The page assets are compiled into the binary; check out LF on every machine so the page pwf
+# writes is byte-identical everywhere.
+* text=auto eol=lf

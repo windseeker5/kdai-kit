@@ -1,0 +1,247 @@
+{
+  "tools": [
+    {
+      "id": "git",
+      "name": "Git",
+      "group": "Core",
+      "about": "version control, needed to update the kit",
+      "required": true,
+      "command": "git",
+      "windows": { "paths": ["%ProgramFiles%\\Git\\cmd\\git.exe"], "install": [{ "winget": "Git.Git" }] },
+      "macos": { "install": [{ "brew": "git" }], "note": "Run `xcode-select --install` (it asks for your Mac password), then `kit setup` again." },
+      "linux": { "install": [{ "brew": "git" }], "note": "Install it with your package manager (sudo apt install git), then `kit setup` again." }
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "group": "Core",
+      "about": "runs the kit and omp",
+      "required": true,
+      "command": "bun",
+      "update": ["bun", "upgrade"],
+      "windows": { "bin": "~\\.bun\\bin", "install": [{ "script": "https://bun.sh/install.ps1" }] },
+      "macos": { "bin": "~/.bun/bin", "install": [{ "script": "https://bun.sh/install" }] },
+      "linux": { "bin": "~/.bun/bin", "install": [{ "script": "https://bun.sh/install" }] }
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "group": "Core",
+      "about": "needed by OpenCode and Playwright CLI",
+      "default": true,
+      "command": "node",
+      "windows": { "bin": "%APPDATA%\\npm", "install": [{ "winget": "OpenJS.NodeJS.LTS" }] },
+      "macos": { "install": [{ "brew": "node" }] },
+      "linux": { "install": [{ "brew": "node" }] }
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "group": "Agents",
+      "about": "Anthropic's coding agent, signs in with your Claude account",
+      "required": true,
+      "command": "claude",
+      "update": ["claude", "update"],
+      "windows": { "bin": "~\\.local\\bin", "install": [{ "script": "https://claude.ai/install.ps1" }, { "winget": "Anthropic.ClaudeCode" }] },
+      "macos": { "bin": "~/.local/bin", "install": [{ "script": "https://claude.ai/install.sh" }, { "cask": "claude-code" }] },
+      "linux": { "bin": "~/.local/bin", "install": [{ "script": "https://claude.ai/install.sh" }] }
+    },
+    {
+      "id": "omp",
+      "name": "omp",
+      "group": "Agents",
+      "about": "another coding agent (its own login: OpenRouter or an API key)",
+      "default": true,
+      "command": "omp",
+      "rulesFile": [".omp", "agent", "AGENTS.md"],
+      "windows": { "bin": "~\\.bun\\bin", "install": [{ "bun": "@oh-my-pi/pi-coding-agent" }, { "script": "https://omp.sh/install.ps1" }] },
+      "macos": { "bin": "~/.bun/bin", "install": [{ "bun": "@oh-my-pi/pi-coding-agent" }, { "script": "https://omp.sh/install" }] },
+      "linux": { "bin": "~/.bun/bin", "install": [{ "bun": "@oh-my-pi/pi-coding-agent" }, { "script": "https://omp.sh/install" }] }
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "group": "Agents",
+      "about": "another coding agent (its own login: OpenRouter or an API key)",
+      "default": true,
+      "requires": ["node"],
+      "command": "opencode",
+      "rulesFile": [".config", "opencode", "AGENTS.md"],
+      "windows": { "bin": "%APPDATA%\\npm", "install": [{ "npm": "@opencode/cli" }] },
+      "macos": { "install": [{ "npm": "@opencode/cli" }, { "script": "https://opencode.ai/install" }] },
+      "linux": { "install": [{ "npm": "@opencode/cli" }, { "script": "https://opencode.ai/install" }] }
+    },
+    {
+      "id": "playwright-cli",
+      "name": "Playwright CLI",
+      "group": "Agents",
+      "about": "lets the agents drive a browser (open pages, click, read, screenshot)",
+      "default": true,
+      "requires": ["node"],
+      "command": "playwright-cli",
+      "after": [
+        ["playwright-cli", "install", "--skills=claude", "--global"],
+        ["playwright-cli", "install", "--skills=agents", "--global"]
+      ],
+      "windows": { "bin": "%APPDATA%\\npm", "install": [{ "npm": "@playwright/cli" }] },
+      "macos": { "install": [{ "npm": "@playwright/cli" }] },
+      "linux": { "install": [{ "npm": "@playwright/cli" }] }
+    },
+    {
+      "id": "pwf",
+      "name": "pwf",
+      "group": "Projects",
+      "about": "project memory: roadmap, to-dos, decisions and a project page your agent keeps up to date",
+      "default": true,
+      "command": "pwf",
+      "skill": "pwf",
+      "windows": { "bin": "~/.kdai/bin", "install": [{ "release": "https://github.com/windseeker5/kdai-kit/releases/download/pwf/pwf" }, { "cargo": "pwf" }] },
+      "macos": { "bin": "~/.kdai/bin", "install": [{ "release": "https://github.com/windseeker5/kdai-kit/releases/download/pwf/pwf" }, { "cargo": "pwf" }] },
+      "linux": { "bin": "~/.kdai/bin", "install": [{ "release": "https://github.com/windseeker5/kdai-kit/releases/download/pwf/pwf" }, { "cargo": "pwf" }] }
+    },
+    {
+      "id": "nerd-font",
+      "name": "Nerd Font",
+      "group": "Terminal",
+      "about": "JetBrains Mono with the icons omp draws (Windows Terminal is switched to it)",
+      "default": true,
+      "windows": {
+        "paths": ["%LOCALAPPDATA%\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont*", "%SystemRoot%\\Fonts\\JetBrainsMonoNerdFont*"],
+        "install": [{ "winget": "DEVCOM.JetBrainsMonoNerdFont" }]
+      },
+      "macos": { "paths": ["~/Library/Fonts/JetBrainsMonoNerdFont*", "/Library/Fonts/JetBrainsMonoNerdFont*"], "install": [{ "cask": "font-jetbrains-mono-nerd-font" }] },
+      "linux": {
+        "paths": ["~/.local/share/fonts/JetBrainsMonoNerdFont/JetBrainsMonoNerdFont*"],
+        "install": [
+          {
+            "sh": "mkdir -p ~/.local/share/fonts/JetBrainsMonoNerdFont && curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz | tar -xJ -C ~/.local/share/fonts/JetBrainsMonoNerdFont && (fc-cache -f >/dev/null 2>&1 || true)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "herdr",
+      "name": "herdr",
+      "group": "Terminal",
+      "about": "runs several agents side by side, keeps them alive",
+      "default": true,
+      "command": "herdr",
+      "windows": { "install": [{ "script": "https://herdr.dev/install.ps1" }] },
+      "macos": { "install": [{ "brew": "herdr" }, { "script": "https://herdr.dev/install.sh" }] },
+      "linux": { "bin": "~/.local/bin", "install": [{ "brew": "herdr" }, { "script": "https://herdr.dev/install.sh" }] }
+    },
+    {
+      "id": "lazygit",
+      "name": "lazygit",
+      "group": "Terminal",
+      "about": "git in a friendly terminal screen",
+      "default": true,
+      "command": "lazygit",
+      "windows": { "install": [{ "winget": "JesseDuffield.lazygit" }] },
+      "macos": { "install": [{ "brew": "lazygit" }] },
+      "linux": { "install": [{ "brew": "lazygit" }] }
+    },
+    {
+      "id": "lazydocker",
+      "name": "lazydocker",
+      "group": "Terminal",
+      "about": "docker in a terminal screen (needs Docker Desktop, free for personal use)",
+      "command": "lazydocker",
+      "windows": { "install": [{ "winget": "JesseDuffield.Lazydocker" }] },
+      "macos": { "install": [{ "brew": "lazydocker" }] },
+      "linux": { "install": [{ "brew": "lazydocker" }] }
+    },
+    {
+      "id": "handy",
+      "name": "Handy",
+      "group": "Voice",
+      "about": "hold a key, speak, text appears (offline speech-to-text)",
+      "default": true,
+      "windows": { "paths": ["%LOCALAPPDATA%\\Handy\\handy.exe", "%ProgramFiles%\\Handy\\handy.exe"], "install": [{ "winget": "cjpais.Handy" }] },
+      "macos": {
+        "paths": ["/Applications/Handy.app", "~/Applications/Handy.app"],
+        "install": [{ "cask": "handy" }],
+        "note": "The first time, macOS asks to allow Handy to use the microphone and accessibility (System Settings > Privacy & Security)."
+      },
+      "linux": {
+        "paths": ["~/.local/bin/handy"],
+        "install": [
+          {
+            "sh": "arch=$(uname -m | sed 's/x86_64/amd64/'); url=$(curl -fsSL https://api.github.com/repos/cjpais/Handy/releases/latest | grep -o \"https://[^\\\"]*_${arch}\\.AppImage\" | head -1) && [ -n \"$url\" ] && mkdir -p ~/.local/bin && curl -fsSL \"$url\" -o ~/.local/bin/handy && chmod +x ~/.local/bin/handy"
+          }
+        ],
+        "note": "Handy is an AppImage: if it does not start, install libfuse2 (sudo apt install libfuse2)."
+      }
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "group": "Editor",
+      "about": "edit code and any file, see a whole project folder at once",
+      "default": true,
+      "command": "code",
+      "windows": { "paths": ["%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\Code.exe"], "bin": "%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\bin", "install": [{ "winget": "Microsoft.VisualStudioCode" }] },
+      "macos": { "paths": ["/Applications/Visual Studio Code.app", "~/Applications/Visual Studio Code.app"], "install": [{ "cask": "visual-studio-code" }] },
+      "linux": { "install": [{ "flatpak": "com.visualstudio.code" }] }
+    },
+    {
+      "id": "marktext",
+      "name": "MarkText",
+      "group": "Editor",
+      "about": "read and edit Markdown files (like CLAUDE.md) already formatted, like a Word document",
+      "default": true,
+      "windows": { "paths": ["%LOCALAPPDATA%\\Programs\\MarkText\\MarkText.exe", "%ProgramFiles%\\MarkText\\MarkText.exe"], "install": [{ "winget": "MarkText.MarkText" }] },
+      "macos": { "paths": ["/Applications/MarkText.app", "~/Applications/MarkText.app"], "install": [{ "cask": "mark-text" }] },
+      "linux": { "install": [{ "flatpak": "com.github.marktext.marktext" }] }
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "group": "Code",
+      "about": "runs the scripts the agents write (data, automation)",
+      "default": true,
+      "windows": {
+        "command": "python",
+        "ignore": ["%LOCALAPPDATA%\\Microsoft\\WindowsApps"],
+        "bin": "%LOCALAPPDATA%\\Programs\\Python\\Python314",
+        "install": [{ "winget": "Python.Python.3.14" }]
+      },
+      "macos": { "command": "python3", "ignore": ["/usr/bin"], "install": [{ "brew": "python@3.14" }] },
+      "linux": { "command": "python3", "install": [{ "brew": "python@3.14" }] }
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "group": "Code",
+      "about": "the Go language, to build web apps and command-line tools",
+      "command": "go",
+      "windows": { "bin": "%ProgramFiles%\\Go\\bin", "install": [{ "winget": "GoLang.Go" }] },
+      "macos": { "install": [{ "brew": "go" }] },
+      "linux": { "install": [{ "brew": "go" }] }
+    },
+    {
+      "id": "gcloud",
+      "name": "Google Cloud CLI",
+      "group": "Code",
+      "about": "Google Cloud access (BigQuery, hosting), login included",
+      "command": "gcloud",
+      "update": ["gcloud", "components", "update", "--quiet"],
+      "windows": { "bin": "%LOCALAPPDATA%\\Google\\Cloud SDK\\google-cloud-sdk\\bin", "install": [{ "winget": "Google.CloudSDK" }] },
+      "macos": { "install": [{ "cask": "gcloud-cli" }] },
+      "linux": {
+        "bin": "~/.local/google-cloud-sdk/bin",
+        "install": [{ "sh": "curl -fsSL https://sdk.cloud.google.com | bash -s -- --disable-prompts --install-dir=\"$HOME/.local\"" }]
+      }
+    }
+  ],
+  "skills": [
+    {
+      "name": "impeccable",
+      "about": "design quality for websites and app screens",
+      "default": true,
+      "needs": ["bun"],
+      "install": [["bun", "x", "skills", "add", "pbakaus/impeccable", "-s", "impeccable", "-g", "-a", "claude-code", "-y"]],
+      "update": [["bun", "x", "skills", "update", "-g", "-y"]]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+# Builds pwf for Windows, Mac and Linux whenever pwf/ changes on main, and puts the programs on the
+# rolling "pwf" release, where `kit setup` and `kit update` download them.
+name: pwf
+
+on:
+  push:
+    branches: [main]
+    paths: ["pwf/**", ".github/workflows/pwf.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked
+        working-directory: pwf
+
+  build:
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, asset: pwf-windows-x64.exe, file: pwf.exe }
+          - { os: windows-11-arm, target: aarch64-pc-windows-msvc, asset: pwf-windows-arm64.exe, file: pwf.exe }
+          - { os: macos-latest, target: aarch64-apple-darwin, asset: pwf-macos-arm64, file: pwf }
+          - { os: macos-latest, target: x86_64-apple-darwin, asset: pwf-macos-x64, file: pwf }
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl, asset: pwf-linux-x64, file: pwf }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, asset: pwf-linux-arm64, file: pwf }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+        working-directory: pwf
+      - shell: bash
+        run: cp pwf/target/${{ matrix.target }}/release/${{ matrix.file }} ${{ matrix.asset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view pwf >/dev/null 2>&1 || gh release create pwf --title "pwf" --notes "pwf programs for the KDAI kit. kit setup and kit update download them from here."
+          gh release upload pwf dist/* --clobber
