@@ -8,7 +8,9 @@ You sign in with your own Claude account. No API key needed.
 
 ## Install
 
-Open a terminal, paste one line, press Enter.
+**The easy way: [windseeker5.github.io/kdai-kit](https://windseeker5.github.io/kdai-kit/)**, 3 steps for Windows, Mac or Linux.
+
+Or open a terminal, paste one line, press Enter.
 
 **Windows** (PowerShell):
 
@@ -22,7 +24,7 @@ irm https://raw.githubusercontent.com/windseeker5/kdai-kit/main/install.ps1 | ie
 curl -fsSL https://raw.githubusercontent.com/windseeker5/kdai-kit/main/install.sh | bash
 ```
 
-It needs Git. On Windows the installer gets it for you; on a Mac run `xcode-select --install` first.
+It needs Git. The installer gets it for you on Windows and Mac (on a Mac, click "Install" in the window that pops up).
 
 Then it shows a checklist of tools, already ticked: press Enter. On a Mac or Linux it installs Homebrew first, which asks for your computer password once. On Windows, some installers ask "allow changes?": say yes.
 
