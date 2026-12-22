@@ -56,7 +56,7 @@ kit update
 | Command | What it does |
 |---|---|
 | `kit setup` | Install the tools and skills you tick, apply the kit. Run it again any time: it only adds what's missing; `--yes` takes the defaults |
-| `kit new` | Start a project: asks a name and one sentence about it, makes a folder in `~/Projects` with its `AGENTS.md` (the project's rules) and git, then opens Claude Code in it |
+| `kit new` | Start a project: asks a name and one sentence about it, makes a folder in `Documents/AI Projects` with its `AGENTS.md` (the project's rules) and git, then opens Claude Code in it |
 | `kit update` | Latest kit, rules and skills, plus tool updates |
 | `kit doctor` | Checks that everything works and says what to fix |
 | `kit skills` | List skills. `kit skills add <name>` or `kit skills add owner/repo` adds one |
@@ -122,5 +122,6 @@ The key is saved in your own `~/.claude/settings.json`, never in this repo.
 ## Troubleshooting
 
 - `kit` not found: open a new terminal. Still not found: run the installer again.
+- The Claude Code installer warns that a folder "is not in your PATH": ignore it, the kit adds that folder right after. If `claude` is still not found in a new terminal, run `kit update`: it puts every installed tool back on the PATH.
 - `kit update` says it could not update: you changed files inside `~/.kdai-kit`. Undo them (`git -C ~/.kdai-kit status`) and try again.
 - Anything else: `kit doctor`.

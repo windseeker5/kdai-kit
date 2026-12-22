@@ -10,7 +10,7 @@ import { daily, update } from "./commands/update.ts";
 const HELP = `KDAI kit: Claude Code set up the way Ken uses it.
 
   kit setup      install the tools (Claude Code, VS Code, Git, Python...), rules and skills (--yes for the defaults)
-  kit new        start a project: a folder in ~/Projects with its AGENTS.md, then Claude Code opens in it
+  kit new        start a project: a folder in Documents/AI Projects with its AGENTS.md, then Claude Code opens in it
   kit update     get the latest kit, rules and skills, and update the tools
   kit doctor     check that everything works
   kit skills     list skills; kit skills add <name | owner/repo> adds one
@@ -41,7 +41,7 @@ async function dispatch(): Promise<void> {
       await daily();
       break;
     case "sync":
-      sync(args);
+      await sync(args);
       break;
     case "doctor":
       process.exitCode = doctor();

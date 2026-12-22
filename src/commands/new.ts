@@ -1,12 +1,29 @@
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { confirm, isCancel, text } from "@clack/prompts";
-import { HOME } from "../lib/paths.ts";
+import { HOME, IS_WINDOWS } from "../lib/paths.ts";
 import { has, run } from "../lib/sh.ts";
 import { fail, ok, warn } from "../lib/ui.ts";
 
-/** Every new project goes in this folder, so they are easy to find again. */
-export const PROJECTS_DIR = join(HOME, "Projects");
+/**
+ * The person's Documents folder. On Windows it is often moved (OneDrive, another drive),
+ * so ask Windows where it really is; fall back to ~/Documents.
+ */
+function documentsDir(): string {
+  if (IS_WINDOWS) {
+    try {
+      const r = Bun.spawnSync(["powershell", "-NoProfile", "-Command", "[Environment]::GetFolderPath('MyDocuments')"]);
+      const path = r.stdout.toString().trim();
+      if (r.exitCode === 0 && path !== "") return path;
+    } catch {
+      // no PowerShell: use the usual place
+    }
+  }
+  return join(HOME, "Documents");
+}
+
+/** Every new project goes in Documents/AI Projects, so they are easy to find again. */
+export const projectsDir = (): string => join(documentsDir(), "AI Projects");
 
 /** "Competitor Dashboard!" -> "competitor-dashboard" */
 export const slug = (name: string): string =>
@@ -44,7 +61,7 @@ async function ask(message: string, placeholder: string): Promise<string | null>
   return isCancel(answer) ? null : answer.trim();
 }
 
-/** `kit new [name] [description]`: a project folder in ~/Projects with its AGENTS.md, ready for the agent. */
+/** `kit new [name] [description]`: a project folder in Documents/AI Projects with its AGENTS.md, ready for the agent. */
 export async function newProject(args: string[]): Promise<number> {
   const tty = Boolean(process.stdin.isTTY);
   const noStart = args.includes("--no-start");
@@ -66,7 +83,7 @@ export async function newProject(args: string[]): Promise<number> {
     fail(`"${name}" has no letters or numbers to name a folder with.`);
     return 1;
   }
-  const dir = join(PROJECTS_DIR, folderName);
+  const dir = join(projectsDir(), folderName);
   if (existsSync(dir) && readdirSync(dir).length > 0) {
     fail(`${dir} already exists. Pick another name, or open it: cd "${dir}" then claude`);
     return 1;
