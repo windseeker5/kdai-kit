@@ -56,7 +56,7 @@ kit update
 | Command | What it does |
 |---|---|
 | `kit setup` | Install the tools and skills you tick, apply the kit. Run it again any time: it only adds what's missing; `--yes` takes the defaults |
-| `kit new` | Start a project: asks a name and one sentence about it, makes a folder in `~/Projects` with its `AGENTS.md` (the project's rules) and git, then opens Claude Code in it |
+| `kit new` | Start a project: asks a name and one sentence about it, makes a folder in `Documents/AI Projects` with its `AGENTS.md` (the project's rules) and git, then opens Claude Code in it |
 | `kit update` | Latest kit, rules and skills, plus tool updates |
 | `kit doctor` | Checks that everything works and says what to fix |
 | `kit skills` | List skills. `kit skills add <name>` or `kit skills add owner/repo` adds one |
