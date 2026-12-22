@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { doctor } from "./commands/doctor.ts";
+import { newProject } from "./commands/new.ts";
 import { provider } from "./commands/provider.ts";
 import { setup } from "./commands/setup.ts";
 import { skills } from "./commands/skills.ts";
@@ -9,6 +10,7 @@ import { daily, update } from "./commands/update.ts";
 const HELP = `KDAI kit: Claude Code set up the way Ken uses it.
 
   kit setup      install the tools (Claude Code, VS Code, Git, Python...), rules and skills (--yes for the defaults)
+  kit new        start a project: a folder in ~/Projects with its AGENTS.md, then Claude Code opens in it
   kit update     get the latest kit, rules and skills, and update the tools
   kit doctor     check that everything works
   kit skills     list skills; kit skills add <name | owner/repo> adds one
@@ -28,6 +30,9 @@ async function dispatch(): Promise<void> {
   switch (command) {
     case "setup":
       await setup(args);
+      break;
+    case "new":
+      process.exitCode = await newProject(args);
       break;
     case "update":
       process.exitCode = await update(args);
