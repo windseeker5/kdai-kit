@@ -115,6 +115,13 @@ kbd {
 .note strong { color: var(--ink); }
 
 .phone { display: none; margin: 0 0 24px; }
+.learn { margin-top: 56px; }
+.learn > h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 6px; }
+.learn > p { margin: 0 0 22px; color: var(--soft); }
+.ep { margin: 0 0 30px; }
+.ep video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--ink); }
+.ep h3 { font-size: 1.1rem; margin: 12px 0 4px; letter-spacing: -0.01em; }
+.ep p { margin: 0; color: var(--soft); }
 footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
 footer p { margin: 0 0 6px; }
 
@@ -168,6 +175,21 @@ footer p { margin: 0 0 6px; }
   </ol>
 
   <p class="note"><strong>Done? Close the window, open a new one, type <kbd>claude</kbd> and press Enter.</strong> Sign in with your Claude account (from claude.ai) and start talking to it. Updates happen on their own after that.</p>
+
+  <section class="learn" aria-labelledby="learn">
+    <h2 id="learn">Then learn to work with it</h2>
+    <p>Two short videos, in French. The tools and screens stay in English.</p>
+    <div class="ep">
+      <video controls preload="none" playsinline poster="episode-1.jpg" src="https://github.com/windseeker5/kdai-kit/releases/download/videos/kdai-kit-episode-1.mp4"></video>
+      <h3>1 · Votre setup <span style="font-weight:400;color:var(--soft)">(1:43)</span></h3>
+      <p><kbd>kit update</kbd> every morning, <kbd>kit new</kbd> for a project, always start your agent inside the project folder, fix its behaviour in AGENTS.md, and herdr to run several agents.</p>
+    </div>
+    <div class="ep">
+      <video controls preload="none" playsinline poster="episode-2.jpg" src="https://github.com/windseeker5/kdai-kit/releases/download/videos/kdai-kit-episode-2.mp4"></video>
+      <h3>2 · Parler à Claude Code <span style="font-weight:400;color:var(--soft)">(1:23)</span></h3>
+      <p>One task, one session. Talk instead of typing, read the plan before it builds, let it browse with Playwright, call a skill, then <kbd>/clear</kbd>.</p>
+    </div>
+  </section>
 
   <footer>
     <p>Stuck? Run the same line again: it picks up where it stopped.</p>
