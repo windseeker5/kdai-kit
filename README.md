@@ -6,6 +6,8 @@ It installs the tools (Claude Code, VS Code, Git, Python and more, all free), ad
 
 You sign in with your own Claude account. No API key needed.
 
+**New here? Start with the [cheat sheet](#cheat-sheet).**
+
 ## Install
 
 **The easy way: [windseeker5.github.io/kdai-kit](https://windseeker5.github.io/kdai-kit/)**, 3 steps for Windows, Mac or Linux.
@@ -29,6 +31,85 @@ It needs Git. The installer gets it for you on Windows and Mac (on a Mac, click 
 Then it shows a checklist of tools, already ticked: press Enter. On a Mac or Linux it installs Homebrew first, which asks for your computer password once. On Windows, some installers ask "allow changes?": say yes.
 
 When it finishes, open a **new** terminal, type `claude`, and sign in with your Claude account.
+
+## Cheat sheet
+
+The few things to know. Keep this page open next to your terminal.
+
+### Start your day
+
+1. Open a terminal and start **herdr**: `herdr`
+2. Get the latest kit: `kit update`
+3. Go to your project:
+   - **New project:** `kit new`. It asks a name and one sentence, makes the folder and puts you in it.
+   - **Existing project:** `cd "$HOME/Documents/AI Projects/my-project"` (your project's folder name instead of `my-project`)
+4. Start the agent in that folder: `claude`. To pick up your last conversation there: `claude --continue`
+
+One project = one agent. Never two agents in the same project at the same time.
+
+### herdr (use the mouse)
+
+| To do this | Do this |
+| --- | --- |
+| Open a space for another project | Click **new**, then `cd` to the project and start `claude` |
+| Switch project | Click it in the sidebar |
+| See who needs you | **Yellow:** working. **Red:** waiting for you. **Green:** done |
+| Leave herdr (your agents keep running) | Close the window. Type `herdr` to come back |
+| See every key | `ctrl+b`, let go, then `?` |
+
+### Claude Code: commands
+
+Type `/` and the start of the word, then Enter.
+
+| Command | What it does |
+| --- | --- |
+| `/clear` (or `/new`) | New task, empty memory. Do it between tasks |
+| `/resume` | Go back to an earlier conversation |
+| `/model` | Pick the model |
+| `/effort` | How hard it thinks: low, medium, high... |
+| `/context` | How full its memory is (the status bar shows it too) |
+| `/compact` | Shrink a long conversation to keep going |
+| `/rewind` | Undo: go back to before a change |
+| `/btw` | Ask a quick side question without stopping it |
+| `/skills` | List your skills |
+| `/plugin` | Add or remove plugins |
+| `/mcp` | See and unplug MCP connections (they cost tokens) |
+| `/usage` | Your limits and what this session cost |
+| `/help` | Everything else |
+
+### Claude Code: keys
+
+| Key | What it does |
+| --- | --- |
+| `Esc` | Stop it right now |
+| `Esc` twice | Erase what you typed |
+| `Shift+Tab` | Change mode, for example **plan mode**: it shows a plan before it touches anything |
+| `\` then `Enter` | New line in your message |
+| `@` | Point at a file: `@index.html` |
+| `!` | Run a terminal command yourself: `!git status` |
+| `Ctrl+V` | Paste a screenshot |
+| `?` | Show all the keys |
+
+### Use a skill
+
+A skill is a recipe the agent follows. Two ways:
+
+- **Say it:** "Use the impeccable skill to make this page look better."
+- **Type it:** `/` then the skill's name, like `/impeccable`
+
+`/skills` lists them. To add one: `kit skills add <name>`.
+
+### Talk instead of typing (Handy)
+
+Hold the key, speak, let go: the text appears where you type.
+
+- **Windows:** `Ctrl+Space`
+- **Mac:** `Option+Space`
+- **Linux:** `Ctrl+Alt+Space`
+
+### Something is wrong?
+
+Run `kit doctor`. It checks everything and says what to fix.
 
 ## Training videos (French)
 
