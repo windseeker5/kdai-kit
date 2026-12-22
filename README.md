@@ -38,6 +38,7 @@ Short videos that show how to work with the kit. The voice is French, the tools 
 | --- | --- |
 | [1 · Votre setup](https://github.com/windseeker5/kdai-kit/releases/download/videos/kdai-kit-episode-1.mp4) (1:43) | `kit update` every morning, `kit new`, start your agent inside the project folder, AGENTS.md, herdr |
 | [2 · Parler à Claude Code](https://github.com/windseeker5/kdai-kit/releases/download/videos/kdai-kit-episode-2.mp4) (1:23) | one task = one session, talk with Handy, plan first, Playwright research, the impeccable skill, `/clear` and `/resume` |
+| [3 · Brancher vos outils](https://github.com/windseeker5/kdai-kit/releases/download/videos/kdai-kit-episode-3.mp4) (1:20) | skill, then plugin, then MCP last (MCP costs tokens: `/context` shows it), `claude mcp add` for one project, unplug what you don't use in `/mcp` |
 
 You can also watch them on the [install page](https://windseeker5.github.io/kdai-kit/#learn).
 
