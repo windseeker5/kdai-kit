@@ -28,7 +28,7 @@
       "name": "Node.js",
       "group": "Core",
       "about": "needed by OpenCode and Playwright CLI",
-      "default": true,
+      "required": true,
       "command": "node",
       "windows": { "bin": "%APPDATA%\\npm", "install": [{ "winget": "OpenJS.NodeJS.LTS" }] },
       "macos": { "install": [{ "brew": "node" }] },
@@ -76,7 +76,7 @@
       "name": "Playwright CLI",
       "group": "Agents",
       "about": "lets the agents drive a browser (open pages, click, read, screenshot)",
-      "default": true,
+      "required": true,
       "requires": ["node"],
       "command": "playwright-cli",
       "after": [

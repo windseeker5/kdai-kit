@@ -2,7 +2,7 @@ import { CLI, IS_WINDOWS, KIT_DIR } from "../lib/paths.ts";
 import { run } from "../lib/sh.ts";
 import { CATALOG_SKILLS } from "../lib/skills.ts";
 import { loadState, saveState } from "../lib/state.ts";
-import { brewPath, isInstalled, TOOLS, toolsHere, updateTool } from "../lib/tools.ts";
+import { brewPath, installTool, isInstalled, TOOLS, toolsHere, updateTool } from "../lib/tools.ts";
 import { fail, ok, step, warn } from "../lib/ui.ts";
 
 const DAY_MS = 20 * 60 * 60 * 1000;
@@ -28,8 +28,17 @@ async function updateTools(): Promise<void> {
     if (error) warn(`${tool.name}: ${error}`);
     else ok(tool.name);
   }
-  const added = toolsHere().filter((t) => t.default && !state.installed[t.id] && !state.declined.includes(t.id) && !isInstalled(t));
-  if (added.length > 0) warn(`Not installed yet: ${added.map((t) => t.name).join(", ")}. Run \`kit setup\` to add them.`);
+  // Tools the kit now always installs (or that failed before) get installed here, so every computer catches up.
+  const missing = toolsHere().filter((t) => (t.required || (t.default && !state.declined.includes(t.id))) && !isInstalled(t));
+  for (const tool of missing) {
+    step(`${tool.name} (missing: installing it)`);
+    const result = await installTool(tool);
+    if ("kind" in result) {
+      state.installed[tool.id] = result.kind;
+      saveState(state);
+      ok(`${tool.name} installed`);
+    } else fail(`${tool.name}: ${result.error}`);
+  }
 
   step("Skills");
   const commands = CATALOG_SKILLS.filter((s) => state.skills.includes(s.name)).map((s) => ({ name: s.name, cmds: s.update }));

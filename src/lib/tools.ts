@@ -87,7 +87,7 @@ function findCommand(command: string, ignore: string[]): boolean {
 }
 
 function flatpakInstalled(id: string): boolean {
-  return has("flatpak") && Bun.spawnSync(["flatpak", "info", id], { stdout: "ignore", stderr: "ignore" }).exitCode === 0;
+  return has("flatpak") && Bun.spawnSync(["flatpak", "info", id], { stdout: "ignore", stderr: "ignore", env: { ...process.env } }).exitCode === 0;
 }
 
 export function isInstalled(tool: Tool): boolean {

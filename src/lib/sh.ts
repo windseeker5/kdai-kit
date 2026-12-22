@@ -16,6 +16,9 @@ export async function run(cmd: string[], opts: { cwd?: string; inherit?: boolean
   try {
     const p = Bun.spawn(cmd, {
       cwd: opts.cwd,
+      // Pass the PATH as it is now: Bun otherwise keeps the one it started with, and can't find a program
+      // installed a moment ago in this same run (npm right after Node.js, on Windows).
+      env: { ...process.env },
       stdin: opts.interactive ? "inherit" : "ignore",
       stdout: live ? "inherit" : "pipe",
       stderr: live ? "inherit" : "pipe",
