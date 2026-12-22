@@ -58,7 +58,7 @@ kit update
 |---|---|
 | `kit setup` | Install the tools and skills you tick, apply the kit. Run it again any time: it only adds what's missing; `--yes` takes the defaults |
 | `kit new` | Start a project: asks a name and one sentence about it, makes a folder in `Documents/AI Projects` with its `AGENTS.md` (the project's rules) and git, then leaves you inside it: start `claude`, `omp` or `opencode` there |
-| `kit update` | Latest kit, rules and skills, plus tool updates |
+| `kit update` | Latest kit, rules and skills, plus tool updates. Installs any tool the kit always needs that is missing (Node.js, Playwright CLI...) |
 | `kit doctor` | Checks that everything works and says what to fix |
 | `kit skills` | List skills. `kit skills add <name>` or `kit skills add owner/repo` adds one |
 | `kit provider` | How Claude Code signs in: `claude` (your subscription, default) or `openrouter` (pay per use with an OpenRouter key) |
@@ -73,7 +73,7 @@ kit update
 | Core | Git, Bun, Node.js | version control; run the kit, omp, OpenCode and Playwright |
 | Agents | Claude Code | the main agent, signs in with your Claude account |
 | Agents | omp, OpenCode | two other agents (their own login: OpenRouter or an API key) |
-| Agents | Playwright CLI | lets the agents drive a browser |
+| Agents | Playwright CLI | lets the agents drive a browser (always installed, with Node.js) |
 | Projects | pwf | the project's memory: roadmap, to-dos, decisions, and a project page (see below) |
 | Terminal | Nerd Font, herdr, lazygit | icons font, several agents side by side, git made friendly |
 | Voice | Handy | hold a key, speak, the text appears (offline) |
