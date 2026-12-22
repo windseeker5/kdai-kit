@@ -30,6 +30,17 @@ Then it shows a checklist of tools, already ticked: press Enter. On a Mac or Lin
 
 When it finishes, open a **new** terminal, type `claude`, and sign in with your Claude account.
 
+## Training videos (French)
+
+Short videos that show how to work with the kit. The voice is French, the tools and screens stay in English. They are on the [videos release](https://github.com/windseeker5/kdai-kit/releases/tag/videos), not in the code, so installing and updating the kit stays small.
+
+| Episode | What you learn |
+| --- | --- |
+| [1 · Votre setup](https://github.com/windseeker5/kdai-kit/releases/download/videos/kdai-kit-episode-1.mp4) (1:43) | `kit update` every morning, `kit new`, start your agent inside the project folder, AGENTS.md, herdr |
+| [2 · Parler à Claude Code](https://github.com/windseeker5/kdai-kit/releases/download/videos/kdai-kit-episode-2.mp4) (1:23) | one task = one session, talk with Handy, plan first, Playwright research, the impeccable skill, `/clear` and `/resume` |
+
+You can also watch them on the [install page](https://windseeker5.github.io/kdai-kit/#learn).
+
 ## Every day
 
 You do nothing. Each time Claude Code starts, the kit checks once a day for a newer version of itself and applies it quietly. If you are offline it skips and tries tomorrow.
@@ -45,6 +56,7 @@ kit update
 | Command | What it does |
 |---|---|
 | `kit setup` | Install the tools and skills you tick, apply the kit. Run it again any time: it only adds what's missing; `--yes` takes the defaults |
+| `kit new` | Start a project: asks a name and one sentence about it, makes a folder in `~/Projects` with its `AGENTS.md` (the project's rules) and git, then opens Claude Code in it |
 | `kit update` | Latest kit, rules and skills, plus tool updates |
 | `kit doctor` | Checks that everything works and says what to fix |
 | `kit skills` | List skills. `kit skills add <name>` or `kit skills add owner/repo` adds one |
