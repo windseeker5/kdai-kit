@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { confirm, isCancel, text } from "@clack/prompts";
+import { isCancel, text } from "@clack/prompts";
 import { HOME, IS_WINDOWS } from "../lib/paths.ts";
 import { has, run } from "../lib/sh.ts";
 import { fail, ok, warn } from "../lib/ui.ts";
@@ -61,7 +61,7 @@ async function ask(message: string, placeholder: string): Promise<string | null>
   return isCancel(answer) ? null : answer.trim();
 }
 
-/** `kit new [name] [description]`: a project folder in Documents/AI Projects with its AGENTS.md, ready for the agent. */
+/** `kit new [name] [description]`: a project folder in Documents/AI Projects with its AGENTS.md, then you are in it. */
 export async function newProject(args: string[]): Promise<number> {
   const tty = Boolean(process.stdin.isTTY);
   const noStart = args.includes("--no-start");
@@ -85,7 +85,7 @@ export async function newProject(args: string[]): Promise<number> {
   }
   const dir = join(projectsDir(), folderName);
   if (existsSync(dir) && readdirSync(dir).length > 0) {
-    fail(`${dir} already exists. Pick another name, or open it: cd "${dir}" then claude`);
+    fail(`${dir} already exists. Pick another name, or go to it: cd "${dir}"`);
     return 1;
   }
   if (about === "" && tty) {
@@ -106,9 +106,30 @@ export async function newProject(args: string[]): Promise<number> {
     else warn(`git init failed: ${r.out}`);
   } else warn("git is missing, so changes cannot be undone. Run `kit setup` to get it.");
 
-  console.log(`\nTo work on it:\n\n    cd "${dir}"\n    claude\n`);
-  if (!tty || noStart || !has("claude")) return 0;
-  const start = await confirm({ message: "Open Claude Code in it now?", initialValue: true });
-  if (isCancel(start) || !start) return 0;
-  return (await run(["claude"], { cwd: dir, interactive: true })).code;
+  return goTo(dir, tty && !noStart);
+}
+
+const START = "Start your agent here: claude, omp or opencode";
+
+/**
+ * Leave the person inside the new folder. A program can't move the terminal it was started from, so:
+ * on Mac and Linux the `kit` shell function (in ~/.kdai/env.sh) does the `cd` after we tell it where;
+ * otherwise (Windows, or a terminal without the function) we open a new shell in the folder.
+ */
+async function goTo(dir: string, interactive: boolean): Promise<number> {
+  const cdFile = process.env.KDAI_CD_FILE;
+  if (cdFile) {
+    writeFileSync(cdFile, dir);
+    ok(`you are in ${dir}`);
+    console.log(`\n${START}.\n`);
+    return 0;
+  }
+  if (!interactive) {
+    console.log(`\nTo work on it:\n\n    cd "${dir}"\n\n${START}.\n`);
+    return 0;
+  }
+  const shell = IS_WINDOWS ? ["powershell", "-NoLogo"] : [process.env.SHELL || "bash"];
+  ok(`you are in ${dir} (a new ${IS_WINDOWS ? "PowerShell" : "shell"} in the project folder; type exit to leave it)`);
+  console.log(`\n${START}.\n`);
+  return (await run(shell, { cwd: dir, interactive: true })).code;
 }

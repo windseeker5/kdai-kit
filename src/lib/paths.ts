@@ -8,6 +8,7 @@ export const IS_MAC = process.platform === "darwin";
 export const HOME = homedir();
 export const KIT_DIR = resolve(import.meta.dir, "..", "..");
 export const CLI = join(KIT_DIR, "src", "cli.ts");
+export const STATUSLINE = join(KIT_DIR, "src", "statusline.ts");
 
 export const STATE_DIR = join(HOME, ".kdai");
 export const STATE_FILE = join(STATE_DIR, "state.json");

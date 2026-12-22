@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { CLAUDE_SETTINGS, CLI } from "./paths.ts";
+import { CLAUDE_SETTINGS, CLI, STATUSLINE } from "./paths.ts";
 
 type Json = Record<string, any>;
 
@@ -41,6 +41,26 @@ export function ensureHook(): boolean {
   write(settings);
   return true;
 }
+
+const STATUSLINE_POSIX = STATUSLINE.replace(/\\/g, "/");
+
+/**
+ * Show the kit's status bar in Claude Code (project, branch, model, effort, context, usage limits).
+ * Leaves alone a status bar the person set up themselves. Returns "added", "yours" or "unchanged".
+ */
+export function ensureStatusLine(): "added" | "yours" | "unchanged" {
+  const settings = read();
+  const current = settings.statusLine;
+  if (current && !String(current.command ?? "").includes(STATUSLINE_POSIX)) return "yours";
+  const wanted = { type: "command", command: `"${process.execPath.replace(/\\/g, "/")}" "${STATUSLINE_POSIX}"`, padding: 0, refreshInterval: 30 };
+  if (JSON.stringify(current) === JSON.stringify(wanted)) return "unchanged";
+  settings.statusLine = wanted;
+  write(settings);
+  return "added";
+}
+
+/** True when Claude Code shows a status bar, the kit's or the person's own. */
+export const hasStatusLine = (): boolean => Boolean(read().statusLine);
 
 export function hasHook(): boolean {
   const groups: Json[] = read().hooks?.SessionStart ?? [];

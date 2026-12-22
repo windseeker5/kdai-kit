@@ -78,6 +78,35 @@ export async function addUserPath(dir: string): Promise<string> {
   return "";
 }
 
+/** Where `kit new` leaves the new folder, for the `kit` shell function to `cd` into (Mac, Linux). */
+export const CD_FILE = join(dirname(ENV_SH), "cd-to");
+
+const KIT_FUNCTION = `# kdai-kit: lets \`kit new\` leave your terminal inside the new project folder
+kit() {
+  KDAI_CD_FILE="$HOME/.kdai/cd-to" command kit "$@"
+  local kdai_status=$?
+  if [ -f "$HOME/.kdai/cd-to" ]; then
+    cd "$(cat "$HOME/.kdai/cd-to")"
+    rm -f "$HOME/.kdai/cd-to"
+  fi
+  return $kdai_status
+}
+`;
+
+/** Mac, Linux: add the `kit` shell function to ~/.kdai/env.sh, which new terminals load. Returns true if it was added. */
+export function ensureKitFunction(): boolean {
+  if (IS_WINDOWS || process.env.KDAI_NO_PATH) return false;
+  mkdirSync(dirname(ENV_SH), { recursive: true });
+  const current = existsSync(ENV_SH) ? readFileSync(ENV_SH, "utf8") : "";
+  if (current.includes("kit() {")) return false;
+  writeFileSync(ENV_SH, `${current}${current && !current.endsWith("\n") ? "\n" : ""}${KIT_FUNCTION}`);
+  for (const rc of rcFiles()) {
+    const text = existsSync(rc) ? readFileSync(rc, "utf8") : "";
+    if (!text.includes(SOURCE_LINE)) appendFileSync(rc, `\n# kdai-kit\n${SOURCE_LINE}\n`);
+  }
+  return true;
+}
+
 /** Write the `kit` launcher into ~/.kdai/bin and put that folder on the PATH. */
 export async function writeLauncher(): Promise<string> {
   mkdirSync(BIN_DIR, { recursive: true });
