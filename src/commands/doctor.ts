@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { BIN_DIR, CLAUDE_RULES, CLAUDE_SKILLS, HOME } from "../lib/paths.ts";
 import { hasBlock } from "../lib/rules.ts";
-import { currentProvider, hasHook } from "../lib/settings.ts";
+import { currentProvider, hasHook, hasStatusLine } from "../lib/settings.ts";
 import { bundledNames } from "../lib/skills.ts";
 import { loadState } from "../lib/state.ts";
 import { agentsHere, inOwnFolder, isInstalled, toolsHere } from "../lib/tools.ts";
@@ -35,6 +35,7 @@ export function doctor(): number {
   check(missing.length === 0, "skills in ~/.claude/skills", `missing ${missing.join(", ")}; run \`kit setup\``);
   try {
     check(hasHook(), "daily update hook in Claude Code", "run `kit sync`");
+    check(hasStatusLine(), "status bar in Claude Code", "run `kit sync`", false);
   } catch (e) {
     check(false, "Claude Code settings", String(e instanceof Error ? e.message : e));
   }

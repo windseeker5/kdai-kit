@@ -57,7 +57,7 @@ kit update
 | Command | What it does |
 |---|---|
 | `kit setup` | Install the tools and skills you tick, apply the kit. Run it again any time: it only adds what's missing; `--yes` takes the defaults |
-| `kit new` | Start a project: asks a name and one sentence about it, makes a folder in `Documents/AI Projects` with its `AGENTS.md` (the project's rules) and git, then opens Claude Code in it |
+| `kit new` | Start a project: asks a name and one sentence about it, makes a folder in `Documents/AI Projects` with its `AGENTS.md` (the project's rules) and git, then leaves you inside it: start `claude`, `omp` or `opencode` there |
 | `kit update` | Latest kit, rules and skills, plus tool updates |
 | `kit doctor` | Checks that everything works and says what to fix |
 | `kit skills` | List skills. `kit skills add <name>` or `kit skills add owner/repo` adds one |
@@ -85,6 +85,7 @@ kit update
 - **Skills** that come with the kit (in [`skills/`](skills)): `ship` (commit, push, open a pull request), and `pwf` when pwf is installed.
 - **Optional skills** (in [`catalog.json`](catalog.json)): `impeccable` (design quality for web and app screens). Playwright CLI adds its own skill.
 - omp and OpenCode, when installed, get the same rules and skills as Claude Code.
+- **A status bar** at the bottom of Claude Code and omp (Nerd Font icons): project, git branch, model and effort, how full the context is, your 5-hour and 7-day usage limits, cost and time. If you already set up your own status bar, the kit keeps yours.
 
 Your own files are safe: a skill with the same name as one of ours is kept as `<name>.backup-<time>`, and the first time the kit edits `~/.claude/settings.json` it saves a copy next to it as `settings.json.before-kdai`.
 
