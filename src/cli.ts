@@ -41,7 +41,7 @@ async function dispatch(): Promise<void> {
       await daily();
       break;
     case "sync":
-      sync(args);
+      await sync(args);
       break;
     case "doctor":
       process.exitCode = doctor();

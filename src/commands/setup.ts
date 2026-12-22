@@ -98,7 +98,7 @@ export async function setup(args: string[]): Promise<void> {
   else ok(`kit added to your PATH${IS_WINDOWS ? "" : " (open a new terminal to use it)"}`);
 
   step("Rules, skills and daily update");
-  sync();
+  await sync();
 
   const nerdFont = here.find((t) => t.id === "nerd-font");
   if (IS_WINDOWS && nerdFont && isInstalled(nerdFont)) {

@@ -122,5 +122,6 @@ The key is saved in your own `~/.claude/settings.json`, never in this repo.
 ## Troubleshooting
 
 - `kit` not found: open a new terminal. Still not found: run the installer again.
+- The Claude Code installer warns that a folder "is not in your PATH": ignore it, the kit adds that folder right after. If `claude` is still not found in a new terminal, run `kit update`: it puts every installed tool back on the PATH.
 - `kit update` says it could not update: you changed files inside `~/.kdai-kit`. Undo them (`git -C ~/.kdai-kit status`) and try again.
 - Anything else: `kit doctor`.

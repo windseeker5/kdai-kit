@@ -1,8 +1,9 @@
-import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import catalog from "../../catalog.json" with { type: "json" };
-import { BIN_DIR, HOME, IS_MAC, IS_WINDOWS, KIT_DIR, STATE_DIR } from "./paths.ts";
+import { BIN_DIR, ENV_SH, HOME, IS_MAC, IS_WINDOWS, KIT_DIR, STATE_DIR } from "./paths.ts";
 import { addUserPath, has, refreshPath, run } from "./sh.ts";
+import { ok } from "./ui.ts";
 
 /** One way to install a tool, tried in catalog order until the tool is found. */
 export type Method =
@@ -176,6 +177,49 @@ function installCommand(m: Method): string[] {
     : ["bash", "-c", `curl -fsSL ${m.script} | bash`];
 }
 
+/** True when the tool's program sits in its own folder (the catalog's `bin`), on the PATH or not. */
+export function inOwnFolder(tool: Tool): boolean {
+  const block = os(tool);
+  const command = (block.command ?? tool.command ?? "").toLowerCase();
+  if (!command || !block.bin) return false;
+  const dir = expand(block.bin);
+  return existsSync(dir) && readdirSync(dir).some((f) => f.toLowerCase() === command || f.toLowerCase().startsWith(`${command}.`));
+}
+
+/** A PATH folder written one way, so the same folder always compares equal. */
+function sameDir(dir: string): string {
+  const d = expand(dir.trim()).replace(/[\\/]+$/, "");
+  return IS_WINDOWS ? d.replace(/\//g, "\\").toLowerCase() : d;
+}
+
+/** The folders a new terminal will have on its PATH. */
+async function savedPath(): Promise<string[]> {
+  if (IS_WINDOWS) {
+    const r = await run(["powershell", "-NoProfile", "-Command", "[Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')"]);
+    return r.code === 0 ? r.out.split(";") : [];
+  }
+  const fromEnvSh = existsSync(ENV_SH)
+    ? [...readFileSync(ENV_SH, "utf8").matchAll(/^export PATH="(.+):\$PATH"$/gm)].map((m) => m[1]!)
+    : [];
+  return [...(process.env.PATH ?? "").split(":"), ...fromEnvSh];
+}
+
+/**
+ * Put back on the PATH the folders of tools that are installed but fell off it (an installer that only warns,
+ * a PATH edited by hand). Safe to run every day. Returns the names of the tools it fixed.
+ */
+export async function repairPaths(): Promise<string[]> {
+  const saved = new Set((await savedPath()).filter(Boolean).map(sameDir));
+  const fixed: string[] = [];
+  for (const tool of toolsHere().filter(inOwnFolder)) {
+    const dir = expand(os(tool).bin!);
+    if (saved.has(sameDir(dir))) continue;
+    if ((await addUserPath(dir)) === "") fixed.push(tool.name);
+    saved.add(sameDir(dir));
+  }
+  return fixed;
+}
+
 /** Put the tool's folders on the PATH, for new terminals and for this process. */
 async function linkBins(tool: Tool): Promise<void> {
   await refreshPath();
@@ -204,6 +248,8 @@ export async function installTool(tool: Tool): Promise<{ kind: string } | { erro
     } else await run(installCommand(m), { interactive: true });
     await linkBins(tool);
     if (isInstalled(tool)) {
+      // Some installers (Claude Code's) warn that their folder is not on the PATH: the kit just fixed that.
+      if (inOwnFolder(tool)) ok(`${expand(os(tool).bin!)} is on your PATH (ignore any PATH warning above)`);
       const after = await runAfter(tool);
       return after ? { error: `installed, but ${after}` } : { kind: methodKind(m) };
     }
