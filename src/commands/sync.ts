@@ -4,11 +4,11 @@ import { loadRules, writeBlock } from "../lib/rules.ts";
 import { ensureHook } from "../lib/settings.ts";
 import { syncBundledSkills } from "../lib/skills.ts";
 import { loadState, saveState } from "../lib/state.ts";
-import { agentsHere } from "../lib/tools.ts";
+import { agentsHere, repairPaths } from "../lib/tools.ts";
 import { ok } from "../lib/ui.ts";
 
-/** Apply the kit to this computer: rules, bundled skills, the daily-update hook. Safe to run again and again. */
-export function sync(args: string[] = []): void {
+/** Apply the kit to this computer: rules, bundled skills, the daily-update hook, tool folders on the PATH. Safe to run again and again. */
+export async function sync(args: string[] = []): Promise<void> {
   const quiet = args.includes("--quiet");
   const say = (s: string) => {
     if (!quiet) ok(s);
@@ -22,5 +22,7 @@ export function sync(args: string[] = []): void {
 
   say(`skills: ${syncBundledSkills(state).join(", ")}`);
   say(`daily update hook${ensureHook() ? " added to Claude Code" : " already in place"}`);
+  const fixed = await repairPaths();
+  if (fixed.length > 0) say(`put back on your PATH: ${fixed.join(", ")} (open a new terminal to use them)`);
   saveState(state);
 }

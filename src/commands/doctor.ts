@@ -5,7 +5,7 @@ import { hasBlock } from "../lib/rules.ts";
 import { currentProvider, hasHook } from "../lib/settings.ts";
 import { bundledNames } from "../lib/skills.ts";
 import { loadState } from "../lib/state.ts";
-import { agentsHere, isInstalled, toolsHere } from "../lib/tools.ts";
+import { agentsHere, inOwnFolder, isInstalled, toolsHere } from "../lib/tools.ts";
 import { fail, ok, warn } from "../lib/ui.ts";
 
 /** Print what works and what doesn't. Exit code 1 if something essential is broken. */
@@ -23,6 +23,7 @@ export function doctor(): number {
   for (const tool of toolsHere()) {
     const wanted = tool.required || tool.id in state.installed || (tool.default && !state.declined.includes(tool.id));
     if (isInstalled(tool)) ok(tool.name);
+    else if (inOwnFolder(tool)) check(false, `${tool.name} is installed but not on your PATH`, "run `kit update`, then open a new terminal", Boolean(tool.required));
     else if (wanted) check(false, tool.name, "run `kit setup`", Boolean(tool.required));
   }
   // Must be our launcher, not another program that happens to be called `kit`.
